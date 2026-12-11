@@ -10,6 +10,8 @@ const base = process.env.BASE_PATH ?? '/Technical-Test';
 export default defineConfig({
   site,
   base,
+  // One URL per page: without this the sitemap lists both /Technical-Test and /Technical-Test/.
+  trailingSlash: 'always',
   output: 'static',
   integrations: [sitemap()],
   vite: {

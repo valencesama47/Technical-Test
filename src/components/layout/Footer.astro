@@ -15,7 +15,7 @@ const phoneHref = `tel:${site.phone.replace(/\s/g, '')}`;
     </div>
 
     <div>
-      <h2 class="font-display text-xl uppercase">Coordonnées</h2>
+      <p class="font-display text-xl uppercase">Coordonnées</p>
       <ul class="mt-4 space-y-2 text-white/80">
         <li>
           <a href={phoneHref} class="inline-flex min-h-11 items-center gap-2 hover:text-white">
@@ -32,14 +32,14 @@ const phoneHref = `tel:${site.phone.replace(/\s/g, '')}`;
     </div>
 
     <div>
-      <h2 class="font-display text-xl uppercase">Zones desservies</h2>
+      <p class="font-display text-xl uppercase">Zones desservies</p>
       <ul class="mt-4 space-y-2 text-white/80">
         {zones.map((zone) => <li>{zone}</li>)}
       </ul>
     </div>
 
     <nav aria-label="Plan du site">
-      <h2 class="font-display text-xl uppercase">Plan du site</h2>
+      <p class="font-display text-xl uppercase">Plan du site</p>
       <ul class="mt-4 grid grid-cols-2 gap-x-4 text-white/80">
         {
           navLinks.map((link) => (
