@@ -3,11 +3,13 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
-// Canonical and sitemap URLs are built from this value: update it once the Vercel domain is known.
-const site = process.env.SITE_URL ?? 'https://turbo-transport.vercel.app';
+// GitHub Pages serves the project under /<repo>/, so every internal URL must go through BASE_URL.
+const site = process.env.SITE_URL ?? 'https://valencesama47.github.io';
+const base = process.env.BASE_PATH ?? '/Technical-Test';
 
 export default defineConfig({
   site,
+  base,
   output: 'static',
   integrations: [sitemap()],
   vite: {

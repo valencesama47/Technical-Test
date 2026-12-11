@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://turbo-transport.vercel.app/sitemap-index.xml
+Sitemap: https://valencesama47.github.io/Technical-Test/sitemap-index.xml
