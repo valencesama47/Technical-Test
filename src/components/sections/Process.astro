@@ -1,0 +1,23 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+import { processSteps, sectionIds } from '../../data/content';
+---
+
+<section id={sectionIds.process} class="scroll-mt-16 bg-surface py-20" aria-labelledby="process-title">
+  <div class="mx-auto max-w-content px-4">
+    <SectionHeading id="process-title" eyebrow="Déroulement" title="De la demande à la signature" />
+    <ol class="grid gap-8 md:grid-cols-4 md:gap-6">
+      {
+        processSteps.map((step, index) => (
+          <li class="border-l-2 border-accent pl-5 md:border-t-2 md:border-l-0 md:pt-5 md:pl-0">
+            <span class="font-display text-5xl text-ink/30" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <h3 class="mt-2 font-display text-2xl uppercase">{step.title}</h3>
+            <p class="mt-2 text-muted">{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

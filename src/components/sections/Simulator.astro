@@ -1,0 +1,110 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+import { cities, HOME_COUNTRY, type City } from '../../data/cities';
+import { sectionIds, simulatorCopy } from '../../data/content';
+import { cargoLabels, type CargoType } from '../../data/pricing';
+
+const groups: { label: string; cities: City[] }[] = [
+  { label: 'Bénin', cities: cities.filter((city) => city.country === HOME_COUNTRY) },
+  { label: 'International', cities: cities.filter((city) => city.country !== HOME_COUNTRY) },
+];
+const cargoTypes = Object.keys(cargoLabels) as CargoType[];
+const fieldClass =
+  'mt-2 block min-h-11 w-full rounded border border-[#8a94a6] bg-surface px-3 py-2 text-ink focus:border-white';
+const routeFields = [
+  { name: 'from', label: 'Ville de départ', selected: 'cotonou' },
+  { name: 'to', label: 'Ville d’arrivée', selected: '' },
+] as const;
+---
+
+<section id={sectionIds.simulator} class="scroll-mt-16 bg-ink py-20 text-white" aria-labelledby="simulator-title">
+  <div class="mx-auto max-w-content px-4">
+    <SectionHeading
+      id="simulator-title"
+      tone="dark"
+      eyebrow={simulatorCopy.eyebrow}
+      title={simulatorCopy.title}
+      lead={simulatorCopy.lead}
+    />
+
+    <div class="grid gap-10 lg:grid-cols-2">
+      <form class="grid gap-6" novalidate data-simulator-form>
+        <div class="grid gap-6 sm:grid-cols-2">
+          {
+            routeFields.map((field) => (
+              <label class="block font-semibold">
+                {field.label}
+                <select name={field.name} class={fieldClass} required>
+                  <option value="" selected={field.selected === ''}>
+                    Choisir une ville
+                  </option>
+                  {groups.map((group) => (
+                    <optgroup label={group.label}>
+                      {group.cities.map((city) => (
+                        <option value={city.id} selected={city.id === field.selected}>
+                          {city.name}
+                        </option>
+                      ))}
+                    </optgroup>
+                  ))}
+                </select>
+              </label>
+            ))
+          }
+        </div>
+
+        <label class="block font-semibold">
+          Poids de la marchandise (kg)
+          <input
+            type="number"
+            name="weight"
+            inputmode="numeric"
+            min="1"
+            step="1"
+            placeholder="Ex. 2000"
+            class={fieldClass}
+            required
+          />
+        </label>
+
+        <fieldset>
+          <legend class="font-semibold">Nature de la marchandise</legend>
+          <div class="mt-2 flex flex-wrap gap-3">
+            {
+              cargoTypes.map((cargo) => (
+                <label class="flex min-h-11 cursor-pointer items-center gap-2 rounded border border-[#8a94a6] px-4 has-[:checked]:border-white has-[:checked]:bg-white/10">
+                  <input type="radio" name="cargo" value={cargo} checked={cargo === 'general'} class="size-4 accent-accent" />
+                  {cargoLabels[cargo]}
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+
+        <label class="flex min-h-11 cursor-pointer items-center gap-3">
+          <input type="checkbox" name="express" class="size-5 accent-accent" />
+          <span><span class="font-semibold">Express</span> <span class="text-white/80">(départ prioritaire, +25 %)</span></span>
+        </label>
+
+        <button
+          type="submit"
+          class="min-h-11 justify-self-start rounded bg-accent px-6 py-2 font-semibold text-white hover:bg-accent-dark"
+        >
+          Estimer le prix
+        </button>
+      </form>
+
+      <div class="rounded bg-surface p-6 text-ink sm:p-8" aria-live="polite" data-simulator-result>
+        <p class="text-muted">
+          Choisissez un trajet et un poids, puis lancez l’estimation. Le détail du calcul s’affiche ici.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initSimulator } from '../../scripts/simulator';
+
+  initSimulator();
+</script>

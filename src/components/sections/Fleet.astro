@@ -1,0 +1,55 @@
+---
+import Button from '../ui/Button.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Van from '../../assets/images/vehicles/van.svg';
+import Truck5t from '../../assets/images/vehicles/truck-5t.svg';
+import Truck10t from '../../assets/images/vehicles/truck-10t.svg';
+import Semi from '../../assets/images/vehicles/semi.svg';
+import { ctaLabels, fleetUsage, sectionIds } from '../../data/content';
+import { vehicles, type VehicleId } from '../../data/pricing';
+import { formatFcfa } from '../../lib/format';
+
+const silhouettes: Record<VehicleId, typeof Van> = {
+  van: Van,
+  'truck-5t': Truck5t,
+  'truck-10t': Truck10t,
+  semi: Semi,
+};
+const loadFormatter = new Intl.NumberFormat('fr-FR');
+---
+
+<section id={sectionIds.fleet} class="scroll-mt-16 bg-paper py-20" aria-labelledby="fleet-title">
+  <div class="mx-auto max-w-content px-4">
+    <SectionHeading
+      id="fleet-title"
+      eyebrow="Flotte"
+      title="Quatre véhicules, choisis selon le poids"
+      lead="Le simulateur sélectionne le plus petit véhicule capable de porter votre chargement."
+    />
+    <ul class="border-t border-ink/15">
+      {
+        vehicles.map((vehicle) => {
+          const Silhouette = silhouettes[vehicle.id];
+          return (
+            <li class="grid gap-4 border-b border-ink/15 py-6 md:grid-cols-[200px_1fr_auto] md:items-center md:gap-8">
+              <Silhouette aria-hidden="true" class="h-12 w-auto max-w-full text-ink" />
+              <div>
+                <h3 class="font-display text-2xl uppercase">{vehicle.name}</h3>
+                <p class="mt-1 text-muted">{fleetUsage[vehicle.id]}</p>
+              </div>
+              <dl class="grid grid-cols-2 gap-x-6 gap-y-1 text-sm md:text-right">
+                <dt class="text-muted">Charge utile</dt>
+                <dd class="font-semibold">{loadFormatter.format(vehicle.maxLoadKg)} kg</dd>
+                <dt class="text-muted">Prise en charge</dt>
+                <dd class="font-semibold">{formatFcfa(vehicle.pickupFee)}</dd>
+                <dt class="text-muted">Par km</dt>
+                <dd class="font-semibold">{formatFcfa(vehicle.ratePerKm)}</dd>
+              </dl>
+            </li>
+          );
+        })
+      }
+    </ul>
+    <Button href={`#${sectionIds.simulator}`} class="mt-10">{ctaLabels.estimate}</Button>
+  </div>
+</section>

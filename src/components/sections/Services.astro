@@ -1,0 +1,33 @@
+---
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import { ctaLabels, sectionIds, services } from '../../data/content';
+---
+
+<section id={sectionIds.services} class="scroll-mt-16 bg-paper py-20" aria-labelledby="services-title">
+  <div class="mx-auto max-w-content px-4">
+    <SectionHeading
+      id="services-title"
+      eyebrow="Services"
+      title="Ce que nous transportons"
+      lead="Du colis au camion complet, au Bénin et vers Lomé et Lagos."
+    />
+    <ul class="grid border-t border-ink/15 sm:grid-cols-2">
+      {
+        services.map((service) => (
+          <li class="flex gap-5 border-b border-ink/15 py-8 sm:odd:pr-8 sm:even:border-l sm:even:pl-8">
+            <span class="flex size-12 shrink-0 items-center justify-center rounded bg-ink text-white">
+              <Icon name={service.icon} class="size-6" />
+            </span>
+            <div>
+              <h3 class="font-display text-2xl uppercase">{service.title}</h3>
+              <p class="mt-2 text-muted">{service.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <Button href={`#${sectionIds.simulator}`} class="mt-10">{ctaLabels.estimate}</Button>
+  </div>
+</section>

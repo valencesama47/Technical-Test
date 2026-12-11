@@ -1,0 +1,90 @@
+---
+import Icon from '../ui/Icon.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import { contactCopy, sectionIds } from '../../data/content';
+import { site } from '../../data/site';
+
+const fields = [
+  { name: 'name', label: 'Nom', type: 'text', autocomplete: 'name', required: true },
+  { name: 'phone', label: 'Téléphone', type: 'tel', autocomplete: 'tel', required: true },
+  { name: 'email', label: 'Email (facultatif)', type: 'email', autocomplete: 'email', required: false },
+] as const;
+const inputClass =
+  'mt-2 block min-h-11 w-full rounded border border-ink/40 bg-surface px-3 py-2 aria-[invalid=true]:border-error';
+const phoneHref = `tel:${site.phone.replace(/\s/g, '')}`;
+---
+
+<section id={sectionIds.contact} class="scroll-mt-16 bg-paper py-20" aria-labelledby="contact-title">
+  <div class="mx-auto grid max-w-content gap-10 px-4 lg:grid-cols-[1fr_2fr]">
+    <div>
+      <SectionHeading id="contact-title" eyebrow={contactCopy.eyebrow} title={contactCopy.title} lead={contactCopy.lead} />
+      <ul class="space-y-2">
+        <li>
+          <a href={phoneHref} class="inline-flex min-h-11 items-center gap-3 font-semibold hover:underline">
+            <Icon name="phone" class="size-5 text-accent" />{site.phone}
+          </a>
+        </li>
+        <li>
+          <a href={`mailto:${site.email}`} class="inline-flex min-h-11 items-center gap-3 break-all font-semibold hover:underline">
+            <Icon name="mail" class="size-5 shrink-0 text-accent" />{site.email}
+          </a>
+        </li>
+        <li class="inline-flex min-h-11 items-center gap-3"><Icon name="map-pin" class="size-5 text-accent" />{site.city}, Bénin</li>
+      </ul>
+    </div>
+
+    <form class="grid gap-6 rounded border border-ink/15 bg-surface p-6 sm:p-8" novalidate data-contact-form>
+      <div class="grid gap-6 sm:grid-cols-2">
+        {
+          fields.map((field) => (
+            <div class:list={[field.name === 'email' && 'sm:col-span-2']}>
+              <label for={`contact-${field.name}`} class="font-semibold">
+                {field.label}
+              </label>
+              <input
+                id={`contact-${field.name}`}
+                name={field.name}
+                type={field.type}
+                autocomplete={field.autocomplete}
+                required={field.required}
+                aria-describedby={`contact-${field.name}-error`}
+                class={inputClass}
+              />
+              <p id={`contact-${field.name}-error`} class="mt-1 text-sm text-error" data-error-for={field.name} />
+            </div>
+          ))
+        }
+      </div>
+
+      <div>
+        <label for="contact-message" class="font-semibold">Votre demande</label>
+        <textarea
+          id="contact-message"
+          name="message"
+          rows="9"
+          required
+          aria-describedby="contact-message-error"
+          placeholder="Trajet, poids, nature de la marchandise, date souhaitée."
+          class={inputClass}></textarea>
+        <p id="contact-message-error" class="mt-1 text-sm text-error" data-error-for="message"></p>
+      </div>
+
+      <div>
+        <button
+          type="submit"
+          class="min-h-11 rounded bg-accent px-6 py-2 font-semibold text-white hover:bg-accent-dark"
+        >
+          {contactCopy.submit}
+        </button>
+        <p class="mt-3 text-sm text-muted">{contactCopy.note}</p>
+        <p class="mt-3 font-semibold" role="status" data-contact-status></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+  import { initContactForm } from '../../scripts/contact-form';
+
+  initContactForm();
+</script>

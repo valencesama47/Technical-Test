@@ -1,0 +1,38 @@
+---
+import Button from '../ui/Button.astro';
+import heroFallback from '../../assets/images/hero-fallback.svg';
+import { ctaLabels, hero, sectionIds } from '../../data/content';
+---
+
+<section id="top" class="bg-ink pt-16 text-white" aria-labelledby="hero-title">
+  <div class="mx-auto grid max-w-content items-center gap-10 px-4 py-14 lg:grid-cols-2 lg:py-24">
+    <div>
+      <p class="mb-4 text-sm font-semibold uppercase tracking-widest text-white/80">{hero.eyebrow}</p>
+      <h1 id="hero-title" class="font-display text-4xl leading-none uppercase break-words min-[400px]:text-5xl sm:text-6xl">{hero.title}</h1>
+      <p class="mt-6 max-w-xl text-lg text-white/80">{hero.lead}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <Button href={`#${sectionIds.simulator}`}>{ctaLabels.estimate}</Button>
+        <Button href={`#${sectionIds.contact}`} variant="secondary">{ctaLabels.quote}</Button>
+      </div>
+    </div>
+
+    <div class="relative aspect-[4/3] w-full overflow-hidden rounded border border-white/15" data-truck-scene>
+      <img
+        src={heroFallback.src}
+        width={heroFallback.width}
+        height={heroFallback.height}
+        alt={hero.fallbackAlt}
+        class="absolute inset-0 size-full object-cover"
+        fetchpriority="high"
+        decoding="async"
+        data-truck-fallback
+      />
+    </div>
+  </div>
+</section>
+
+<script>
+  import { scheduleTruckScene } from '../../scripts/truck-loader';
+
+  scheduleTruckScene();
+</script>
